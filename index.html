@@ -1,9 +1,411 @@
-Тест по экологии — группа 1141
-Тест по экологии
-Дифференцированный зачёт. Группа 1141. Время на ответ: 1 минута.
-ФИО обучающегося:
-Номер группы:
-Начать тест
-60
-Далее
-Результат
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест по экологии — группа 1141</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #222; }
+        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        h1 { margin-top: 0; font-size: 24px; }
+        label { display: block; margin: 12px 0 4px; font-weight: bold; }
+        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
+        button { margin-top: 18px; padding: 12px 20px; font-size: 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+        button:hover { background: #1d4ed8; }
+        .timer { font-size: 20px; font-weight: bold; color: #b91c1c; margin-bottom: 10px; }
+        .progress { color: #555; margin-bottom: 15px; }
+        .warning { color: #b91c1c; font-weight: bold; min-height: 22px; margin-bottom: 10px; }
+        .question { font-size: 18px; font-weight: bold; margin-bottom: 15px; }
+        .option { display: block; margin: 8px 0; padding: 10px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #fafafa; }
+        .option:hover { background: #f0f4ff; }
+        .option input { margin-right: 8px; }
+        .result { font-size: 18px; line-height: 1.6; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="startScreen">
+        <h1>Тест по экологии</h1>
+        <p>Дифференцированный зачёт. Группа 1141. Время на ответ: 1 минута.</p>
+        <label for="fio">ФИО обучающегося:</label>
+        <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
+        <label for="group">Номер группы:</label>
+        <input type="text" id="group" value="1141" required>
+        <button id="startBtn">Начать тест</button>
+    </div>
+
+    <div id="quizScreen" class="hidden">
+        <div class="timer" id="timer">60</div>
+        <div class="progress" id="progress"></div>
+        <div class="warning" id="warning"></div>
+        <div class="question" id="questionText"></div>
+        <div id="options"></div>
+        <button id="nextBtn">Далее</button>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+        <h2>Результат</h2>
+        <div class="result" id="resultText"></div>
+    </div>
+</div>
+
+<script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxMK2qO8CeCD4H1gSl76NPfteNq927qjup3ngJwmynykf0D3DzHWdGdR24eTP61x_Liw/exec';
+
+    const QUESTIONS = [
+        {
+            q: "Наука о взаимодействии организмов с окружающей средой называется:",
+            options: [
+                "экология",
+                "биология",
+                "геология",
+                "природопользование и охрана окружающей среды"
+            ],
+            correct: 0
+        },
+        {
+            q: "Факторы неживой природы называются:",
+            options: [
+                "биотические",
+                "абиотические",
+                "антропогенные",
+                "совокупность условий неживой природы, влияющих на организмы"
+            ],
+            correct: 1
+        },
+        {
+            q: "Термин «экология» ввёл:",
+            options: [
+                "Ч. Дарвин",
+                "А. Тенсли",
+                "Э. Геккель",
+                "В.И. Вернадский и его последователи в начале XX века"
+            ],
+            correct: 2
+        },
+        {
+            q: "Что такое популяция?",
+            options: [
+                "группа особей одного вида",
+                "часть биосферы",
+                "совокупность разных видов",
+                "совокупность всех живых организмов на определённой территории, взаимодействующих между собой"
+            ],
+            correct: 0
+        },
+        {
+            q: "Что такое биосфера?",
+            options: [
+                "оболочка Земли с жизнью",
+                "воздушная оболочка",
+                "водная оболочка планеты Земля",
+                "область существования живых организмов, охватывающая нижнюю часть атмосферы, всю гидросферу и верхнюю часть литосферы"
+            ],
+            correct: 0
+        },
+        {
+            q: "Что такое экосистема?",
+            options: [
+                "только растительное сообщество",
+                "живое и среда обитания",
+                "совокупность популяций вида",
+                "совокупность только абиотических факторов среды, влияющих на организмы"
+            ],
+            correct: 1
+        },
+        {
+            q: "К какому виду загрязнения относится шум?",
+            options: [
+                "механическое загрязнение окружающей среды и литосферы",
+                "химическое",
+                "биологическое",
+                "физическое"
+            ],
+            correct: 3
+        },
+        {
+            q: "Что такое ПДК?",
+            options: [
+                "предельно допустимый выброс",
+                "показатель демографической ёмкости",
+                "максимальная концентрация загрязнителя, не влияющая на потомство в течение всей жизни",
+                "предельно допустимая концентрация"
+            ],
+            correct: 3
+        },
+        {
+            q: "Что такое демографический взрыв?",
+            options: [
+                "переселение народов",
+                "процесс резкого увеличения численности населения планеты за счёт снижения смертности при сохранении высокой рождаемости",
+                "резкое снижение населения",
+                "резкий рост населения"
+            ],
+            correct: 3
+        },
+        {
+            q: "Основным нормативно-правовым актом в области охраны окружающей среды является:",
+            options: [
+                "совокупность федеральных законов, указов Президента и постановлений Правительства по охране природы",
+                "Конституция РФ",
+                "Гражданский кодекс Российской Федерации",
+                "ФЗ «Об охране окружающей среды»"
+            ],
+            correct: 3
+        },
+        {
+            q: "Что такое среда обитания?",
+            options: [
+                "совокупность живых организмов",
+                "часть природы вокруг организма",
+                "совокупность только антропогенных факторов, воздействующих на организм в городе",
+                "климатические условия и рельеф региона"
+            ],
+            correct: 1
+        },
+        {
+            q: "Что такое экологические факторы?",
+            options: [
+                "условия среды, влияющие на организмы",
+                "только деятельность человека",
+                "только климатические и погодные условия региона",
+                "совокупность только биотических воздействий на отдельные популяции в экосистеме"
+            ],
+            correct: 0
+        },
+        {
+            q: "Что такое пищевая цепь?",
+            options: [
+                "круговорот веществ",
+                "ряд организмов, связанных питанием",
+                "совокупность продуцентов и консументов",
+                "совокупность организмов, обитающих на одной территории и конкурирующих за пищу"
+            ],
+            correct: 1
+        },
+        {
+            q: "Какие меры защиты от шума относятся к архитектурно-планировочным?",
+            options: [
+                "зонирование и экраны",
+                "применение берушей",
+                "изменение технологического процесса производства и замена оборудования на менее шумное",
+                "снижение мощности двигателя"
+            ],
+            correct: 0
+        },
+        {
+            q: "Что такое экологический кризис?",
+            options: [
+                "улучшение состояния среды",
+                "кратковременное ухудшение погодных условий, не влияющее на состояние экосистем",
+                "напряжение в системе «общество—природа»",
+                "период восстановления экосистем после загрязнения"
+            ],
+            correct: 2
+        },
+        {
+            q: "Что такое малоотходные технологии?",
+            options: [
+                "технологии сжигания отходов",
+                "технологии захоронения и сжигания отходов",
+                "технологии с малым количеством отходов",
+                "процессы, при которых все отходы обязательно полностью перерабатываются на месте производства без вывоза"
+            ],
+            correct: 2
+        },
+        {
+            q: "Что такое нормирование качества окружающей среды?",
+            options: [
+                "очистка сточных вод",
+                "составление перечня предприятий, подлежащих экологическому контролю в текущем году",
+                "установление предельных нормативов",
+                "измерение уровня загрязнения и его контроль"
+            ],
+            correct: 2
+        },
+        {
+            q: "Что такое шумовое загрязнение?",
+            options: [
+                "превышение допустимого уровня шума",
+                "выброс вредных веществ",
+                "загрязнение почвы и грунта на территории города",
+                "загрязнение водоёмов сточными водами промышленных предприятий города и посёлков"
+            ],
+            correct: 0
+        },
+        {
+            q: "В чём суть проблемы перенаселения?",
+            options: [
+                "снижение рождаемости",
+                "численность превышает ресурсы",
+                "увеличение числа городских агломераций и рост стоимости жилья в крупных городах страны",
+                "рост продолжительности жизни населения страны"
+            ],
+            correct: 1
+        },
+        {
+            q: "Что такое глобальные экологические проблемы?",
+            options: [
+                "проблемы одного предприятия",
+                "проблемы, возникающие исключительно в развитых странах и не затрагивающие остальные государства мира",
+                "проблемы, затрагивающие всю планету",
+                "проблемы одного региона или отдельного предприятия"
+            ],
+            correct: 2
+        }
+    ];
+
+    let currentIndex = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let timerId = null;
+    let timeLeft = 60;
+    let windowSwitches = 0;
+    let quizStarted = false;
+    let fio = '';
+    let group = '';
+    let autoSubmitted = false;
+
+    const startScreen = document.getElementById('startScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+    const timerEl = document.getElementById('timer');
+    const progressEl = document.getElementById('progress');
+    const warningEl = document.getElementById('warning');
+    const questionTextEl = document.getElementById('questionText');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('nextBtn');
+    const startBtn = document.getElementById('startBtn');
+    const resultText = document.getElementById('resultText');
+
+    startBtn.addEventListener('click', () => {
+        fio = document.getElementById('fio').value.trim();
+        group = document.getElementById('group').value.trim();
+        if (!fio) { alert('Введите ФИО обучающегося.'); return; }
+        if (!group) { alert('Введите номер группы.'); return; }
+        quizStarted = true;
+        startScreen.classList.add('hidden');
+        quizScreen.classList.remove('hidden');
+        currentIndex = 0;
+        answers = new Array(QUESTIONS.length).fill(null);
+        windowSwitches = 0;
+        autoSubmitted = false;
+        showQuestion();
+    });
+
+    function showQuestion() {
+        clearInterval(timerId);
+        if (currentIndex >= QUESTIONS.length) { finishQuiz(false); return; }
+        const q = QUESTIONS[currentIndex];
+        progressEl.textContent = `Вопрос ${currentIndex + 1} из ${QUESTIONS.length}`;
+        questionTextEl.textContent = q.q;
+        optionsEl.innerHTML = '';
+        const letters = ['А', 'Б', 'В', 'Г'];
+        q.options.forEach((opt, idx) => {
+            const label = document.createElement('label');
+            label.className = 'option';
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = 'answer';
+            input.value = idx;
+            input.checked = (answers[currentIndex] === idx);
+            input.addEventListener('change', () => { answers[currentIndex] = idx; });
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(`${letters[idx]}. ${opt}`));
+            optionsEl.appendChild(label);
+        });
+        timeLeft = 60;
+        updateTimer();
+        timerId = setInterval(() => {
+            timeLeft--;
+            updateTimer();
+            if (timeLeft <= 0) {
+                clearInterval(timerId);
+                const checked = document.querySelector('input[name="answer"]:checked');
+                if (checked) answers[currentIndex] = parseInt(checked.value, 10);
+                nextQuestion();
+            }
+        }, 1000);
+        warningEl.textContent = windowSwitches > 0
+            ? `Внимание! Переключение окон зафиксировано: ${windowSwitches}` : '';
+    }
+
+    function updateTimer() { timerEl.textContent = `Осталось: ${timeLeft} сек`; }
+
+    nextBtn.addEventListener('click', () => {
+        if (!quizStarted) return;
+        clearInterval(timerId);
+        const checked = document.querySelector('input[name="answer"]:checked');
+        if (checked) answers[currentIndex] = parseInt(checked.value, 10);
+        nextQuestion();
+    });
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex >= QUESTIONS.length) finishQuiz(false);
+        else showQuestion();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden && quizStarted) {
+            windowSwitches++;
+            warningEl.textContent = `Внимание! Переключение окон зафиксировано: ${windowSwitches}`;
+            if (windowSwitches >= 5 && !autoSubmitted) {
+                autoSubmitted = true;
+                clearInterval(timerId);
+                finishQuiz(true);
+            }
+        }
+    });
+
+    function finishQuiz(autoSubmit) {
+        quizStarted = false;
+        clearInterval(timerId);
+        let correct = 0;
+        answers.forEach((ans, idx) => { if (ans === QUESTIONS[idx].correct) correct++; });
+        const total = QUESTIONS.length;
+        const k = correct / total;
+        let grade;
+        if (k >= 0.9) grade = 5;
+        else if (k >= 0.8) grade = 4;
+        else if (k >= 0.7) grade = 3;
+        else grade = 2;
+        quizScreen.classList.add('hidden');
+        resultScreen.classList.remove('hidden');
+        resultText.innerHTML = `
+            <p><strong>ФИО:</strong> ${escapeHtml(fio)}</p>
+            <p><strong>Группа:</strong> ${escapeHtml(group)}</p>
+            <p><strong>Правильных ответов:</strong> ${correct} из ${total}</p>
+            <p><strong>Коэффициент освоения K:</strong> ${k.toFixed(3)}</p>
+            <p><strong>Оценка:</strong> ${grade}</p>
+            <p><strong>Переключений окон:</strong> ${windowSwitches}</p>
+            ${autoSubmitted ? '<p style="color:#b91c1c;"><strong>Тест завершён автоматически из-за переключений окон.</strong></p>' : ''}`;
+        const payload = {
+            timestamp: new Date().toISOString(),
+            fio: fio, group: group, correct: correct, total: total,
+            k: Number(k.toFixed(3)), grade: grade,
+            windowSwitches: windowSwitches, autoSubmitted: autoSubmitted,
+            answers: answers
+        };
+        sendToGoogle(payload);
+    }
+
+    function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function sendToGoogle(data) {
+        if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('ВАШ_ID')) {
+            alert('URL для отправки не настроен.');
+            return;
+        }
+        fetch(APPS_SCRIPT_URL, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain' },
+            body: JSON.stringify(data), keepalive: true
+        }).catch(err => console.error('Ошибка отправки:', err));
+    }
+</script>
+</body>
+</html>
