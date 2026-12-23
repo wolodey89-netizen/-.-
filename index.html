@@ -1,78 +1,9 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тест по экологии — группа 1141</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; color: #222; }
-        .container { max-width: 800px; margin: 0 auto; background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-        h1 { margin-top: 0; font-size: 24px; }
-        label { display: block; margin: 12px 0 4px; font-weight: bold; }
-        input[type="text"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
-        button { margin-top: 18px; padding: 12px 20px; font-size: 16px; border: none; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
-        button:hover { background: #1d4ed8; } button:disabled { background: #9ca3af; cursor: not-allowed; }
-        .timer { font-size: 20px; font-weight: bold; color: #b91c1c; margin-bottom: 10px; }
-        .progress { color: #555; margin-bottom: 15px; }
-        .warning { color: #b91c1c; font-weight: bold; min-height: 22px; margin-bottom: 10px; }
-        .question { font-size: 18px; font-weight: bold; margin-bottom: 15px; }
-        .option { display: block; margin: 8px 0; padding: 10px; border: 1px solid #ddd; border-radius: 6px; cursor: pointer; background: #fafafa; }
-        .option:hover { background: #f0f4ff; } .option input { margin-right: 8px; }
-        .result { font-size: 18px; line-height: 1.6; } .hidden { display: none; }
-    </style>
-</head>
-<body>
-<div class="container">
-    <div id="startScreen">
-        <h1>Тест по экологии</h1>
-        <p>Дифференцированный зачёт. Группа 1141. Время на ответ: 1 минута.</p>
-        <label for="fio">ФИО обучающегося:</label>
-        <input type="text" id="fio" placeholder="Иванов Иван Иванович" required>
-        <label for="group">Номер группы:</label>
-        <input type="text" id="group" value="1141" required>
-        <button id="startBtn">Начать тест</button>
-    </div>
-    <div id="quizScreen" class="hidden">
-        <div class="timer" id="timer">60</div><div class="progress" id="progress"></div><div class="warning" id="warning"></div>
-        <div class="question" id="questionText"></div><div id="options"></div><button id="nextBtn">Далее</button>
-    </div>
-    <div id="resultScreen" class="hidden"><h2>Результат</h2><div class="result" id="resultText"></div></div>
-</div>
-<script>
-const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyxMK2qO8CeCD4H1gSl76NPfteNq927qjup3ngJwmynykf0D3DzHWdGdR24eTP61x_Liw/exec';
-const QUESTIONS = [
-{q:"Наука о взаимодействии организмов с окружающей средой называется:",options:["биология","экология","география","химия"],correct:1},
-{q:"Факторы неживой природы называются:",options:["биотические","абиотические","антропогенные","экологические"],correct:1},
-{q:"Термин «экология» ввёл:",options:["Ч. Дарвин","Э. Геккель","В.И. Вернадский","А. Тенсли"],correct:1},
-{q:"Экология выделилась в самостоятельную науку:",options:["в XVIII веке","во второй половине XIX века","в начале XX века","в конце XX века"],correct:1},
-{q:"Что изучает экология?",options:["строение организмов","взаимодействие организмов с окружающей средой","химические реакции в природе","географическое положение материков"],correct:1},
-{q:"Что такое среда обитания?",options:["часть природы, окружающая организм и оказывающая на него влияние","совокупность живых организмов","место обитания только животных","климатические условия"],correct:0},
-{q:"Какие среды обитания выделяют?",options:["водная, наземно-воздушная, почвенная, организменная","только водная и наземная","лесная, степная, пустынная","атмосферная, гидросферная, литосферная"],correct:0},
-{q:"Что такое популяция?",options:["совокупность особей одного вида, обитающих на одной территории","совокупность всех видов на территории","сообщество организмов","часть биосферы"],correct:0},
-{q:"Что такое экосистема?",options:["совокупность живых организмов и среды их обитания, взаимодействующих как единое целое","только растительное сообщество","совокупность популяций одного вида","оболочка Земли, заселённая живыми организмами"],correct:0},
-{q:"Что такое биосфера?",options:["оболочка Земли, заселённая живыми организмами","совокупность экосистем одной природной зоны","водная оболочка Земли","воздушная оболочка Земли"],correct:0},
-{q:"К какому виду загрязнения относится шум?",options:["химическое","физическое","биологическое","механическое"],correct:1},
-{q:"Что такое ПДК?",options:["предельно допустимая концентрация","предельно допустимый выброс","показатель демографической ёмкости","коэффициент очистки"],correct:0},
-{q:"Что такое демографический взрыв?",options:["резкое увеличение численности населения","резкое снижение численности населения","переселение народов","увеличение продолжительности жизни"],correct:0},
-{q:"Какие экологические проблемы являются глобальными?",options:["загрязнение атмосферы, гидросферы, изменение климата","только загрязнение почвы","только шумовое загрязнение","только вырубка лесов"],correct:0},
-{q:"Основным нормативно-правовым актом в области охраны окружающей среды является:",options:["Конституция РФ","Федеральный закон «Об охране окружающей среды»","Гражданский кодекс РФ","Уголовный кодекс РФ"],correct:1},
-{q:"Что такое экологический кризис?",options:["напряжённое состояние взаимоотношений между человечеством и природой","улучшение состояния окружающей среды","период восстановления экосистем","состояние, когда природа не испытывает нагрузки"],correct:0},
-{q:"Что такое шумовое загрязнение?",options:["превышение допустимого уровня шума","загрязнение воды","загрязнение почвы","выброс вредных веществ в атмосферу"],correct:0},
-{q:"Какие меры защиты от шума относятся к архитектурно-планировочным?",options:["зонирование территории, экраны, озеленение","применение берушей","снижение мощности двигателя","изменение технологии производства"],correct:0},
-{q:"Что такое нормирование качества окружающей среды?",options:["установление нормативов предельно допустимых воздействий","измерение уровня загрязнения","очистка сточных вод","расчёт платы за загрязнение"],correct:0},
-{q:"Что такое малоотходные технологии?",options:["технологии, снижающие образование отходов","технологии, полностью исключающие отходы","технологии захоронения отходов","технологии сжигания отходов"],correct:0}
-];
-let currentIndex=0, answers=new Array(QUESTIONS.length).fill(null), timerId=null, timeLeft=60, windowSwitches=0, quizStarted=false, fio='', group='', autoSubmitted=false;
-const startScreen=document.getElementById('startScreen'), quizScreen=document.getElementById('quizScreen'), resultScreen=document.getElementById('resultScreen'), timerEl=document.getElementById('timer'), progressEl=document.getElementById('progress'), warningEl=document.getElementById('warning'), questionTextEl=document.getElementById('questionText'), optionsEl=document.getElementById('options'), nextBtn=document.getElementById('nextBtn'), startBtn=document.getElementById('startBtn'), resultText=document.getElementById('resultText');
-startBtn.addEventListener('click',()=>{fio=document.getElementById('fio').value.trim();group=document.getElementById('group').value.trim();if(!fio){alert('Введите ФИО обучающегося.');return;}if(!group){alert('Введите номер группы.');return;}quizStarted=true;startScreen.classList.add('hidden');quizScreen.classList.remove('hidden');currentIndex=0;answers=new Array(QUESTIONS.length).fill(null);windowSwitches=0;autoSubmitted=false;showQuestion();});
-function showQuestion(){clearInterval(timerId);if(currentIndex>=QUESTIONS.length){finishQuiz(false);return;}const q=QUESTIONS[currentIndex];progressEl.textContent=`Вопрос ${currentIndex+1} из ${QUESTIONS.length}`;questionTextEl.textContent=q.q;optionsEl.innerHTML='';const letters=['А','Б','В','Г'];q.options.forEach((opt,idx)=>{const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type='radio';input.name='answer';input.value=idx;input.checked=answers[currentIndex]===idx;input.addEventListener('change',()=>{answers[currentIndex]=idx;});label.appendChild(input);label.appendChild(document.createTextNode(`${letters[idx]}. ${opt}`));optionsEl.appendChild(label);});timeLeft=60;updateTimer();timerId=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerId);const checked=document.querySelector('input[name="answer"]:checked');if(checked)answers[currentIndex]=parseInt(checked.value,10);nextQuestion();}},1000);warningEl.textContent=windowSwitches>0?`Внимание! Переключение окон зафиксировано: ${windowSwitches}`:'';}
-function updateTimer(){timerEl.textContent=`Осталось: ${timeLeft} сек`;}
-nextBtn.addEventListener('click',()=>{if(!quizStarted)return;clearInterval(timerId);const checked=document.querySelector('input[name="answer"]:checked');if(checked)answers[currentIndex]=parseInt(checked.value,10);nextQuestion();});
-function nextQuestion(){currentIndex++;if(currentIndex>=QUESTIONS.length)finishQuiz(false);else showQuestion();}
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&quizStarted){windowSwitches++;warningEl.textContent=`Внимание! Переключение окон зафиксировано: ${windowSwitches}`;if(windowSwitches>=5&&!autoSubmitted){autoSubmitted=true;clearInterval(timerId);finishQuiz(true);}}});
-function finishQuiz(autoSubmit){quizStarted=false;clearInterval(timerId);let correct=0;answers.forEach((ans,idx)=>{if(ans===QUESTIONS[idx].correct)correct++;});const total=QUESTIONS.length,k=correct/total;let grade;if(k>=0.9)grade=5;else if(k>=0.8)grade=4;else if(k>=0.7)grade=3;else grade=2;quizScreen.classList.add('hidden');resultScreen.classList.remove('hidden');resultText.innerHTML=`<p><strong>ФИО:</strong> ${escapeHtml(fio)}</p><p><strong>Группа:</strong> ${escapeHtml(group)}</p><p><strong>Правильных ответов:</strong> ${correct} из ${total}</p><p><strong>Коэффициент освоения K:</strong> ${k.toFixed(3)}</p><p><strong>Оценка:</strong> ${grade}</p><p><strong>Переключений окон:</strong> ${windowSwitches}</p>${autoSubmitted?'<p style="color:#b91c1c;"><strong>Тест завершён автоматически из-за переключений окон.</strong></p>':''}`;const payload={timestamp:new Date().toISOString(),fio,group,correct,total,k:Number(k.toFixed(3)),grade,windowSwitches,autoSubmitted,answers};sendToGoogle(payload);}
-function escapeHtml(str){return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');}
-function sendToGoogle(data){if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.includes('ВАШ_ID')){console.warn('APPS_SCRIPT_URL не настроен. Данные не отправлены.');alert('Внимание: URL для отправки не настроен. Результат не сохранён.');return;}fetch(APPS_SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),keepalive:true}).catch(err=>console.error('Ошибка отправки:',err));}
-</script>
-</body>
-</html>
+Тест по экологии — группа 1141
+Тест по экологии
+Дифференцированный зачёт. Группа 1141. Время на ответ: 1 минута.
+ФИО обучающегося:
+Номер группы:
+Начать тест
+60
+Далее
+Результат
